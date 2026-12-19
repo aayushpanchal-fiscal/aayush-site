@@ -435,6 +435,74 @@ const handleHeroMouseMove = (e) => {
             <span className="animate-bounce text-sm text-zinc-400">↓</span>
           </div>
         </header>
+        {/* Minimal Executive About Me Section */}
+        <section
+          id="about"
+          className="mb-4 grid grid-cols-1 gap-4 md:grid-cols-3"
+        >
+          {/* Left: Bio Card */}
+          <div className="group relative overflow-hidden rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-6 backdrop-blur-sm transition duration-300 hover:border-white/20 sm:p-7 md:col-span-2">
+            {/* Subtle Corner Ambient Glow on Hover */}
+            <div className="pointer-events-none absolute -top-20 -right-20 h-44 w-44 rounded-full bg-white/[0.04] blur-3xl transition duration-500 group-hover:bg-white/[0.08]" />
+
+            <div className="relative z-10">
+              <div className="flex items-center gap-2">
+                <span className="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
+                <span className="text-[11px] font-medium tracking-[0.22em] text-zinc-500 uppercase">
+                  01 / About Me
+                </span>
+              </div>
+
+              <h2 className="font-serif-display mt-3 text-2xl leading-snug text-white sm:text-3xl">
+                Finance, structure, and{" "}
+                <span className="italic text-zinc-300">modern business.</span>
+              </h2>
+
+              <p className="mt-3.5 max-w-xl text-sm leading-relaxed text-zinc-300/90">
+                Aayush Panchal — pursuing Chartered Accountancy with a strong
+                focus on accounting, finance, entrepreneurship, and venture
+                building. This digital desk brings together practical financial
+                tools, market context, and a clear approach to long-term value
+                creation.
+              </p>
+            </div>
+          </div>
+
+          {/* Right: Core Focus Card */}
+          <div className="flex flex-col justify-between rounded-2xl border border-white/[0.08] bg-zinc-900/40 p-6 backdrop-blur-sm transition duration-300 hover:border-white/20 sm:p-7">
+            <div>
+              <span className="text-[11px] font-medium tracking-[0.22em] text-zinc-500 uppercase">
+                Core Focus
+              </span>
+
+              <div className="mt-4 flex flex-wrap gap-2">
+                {[
+                  "Accounting",
+                  "Finance",
+                  "Taxation",
+                  "Entrepreneurship",
+                  "Venture Building",
+                ].map((item) => (
+                  <span
+                    key={item}
+                    className="rounded-full border border-white/10 bg-black/40 px-3 py-1.5 text-[11px] font-medium text-zinc-200 transition hover:border-white/25 hover:bg-white/10 hover:text-white"
+                  >
+                    {item}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="mt-6 border-t border-white/[0.06] pt-4">
+              <p className="text-[10px] tracking-[0.2em] text-zinc-500 uppercase">
+                Current Track
+              </p>
+              <p className="mt-1 text-xs font-medium text-zinc-200">
+                Chartered Accountancy &amp; Venture Building
+              </p>
+            </div>
+          </div>
+        </section>
 
         {/* Bento Grid Section */}
         <section className="mb-14 grid grid-cols-1 gap-4 md:grid-cols-3">
