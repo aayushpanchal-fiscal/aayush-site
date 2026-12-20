@@ -164,27 +164,12 @@ export default function App() {
   const [time, setTime] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const [markets, setMarkets] = useState([
-    { label: "SENSEX", price: "—", changePct: null },
-    { label: "NIFTY 50", price: "—", changePct: null },
-    { label: "USD/INR", price: "—", changePct: null },
-    { label: "GOLD", price: "—", changePct: null },
-  ]);
-
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [formStatus, setFormStatus] = useState("idle");
   const [statusMsg, setStatusMsg] = useState("");
 
   const email = "hello@aayushpanchal.com";
 
-  useEffect(() => {
-    fetch("/api/markets")
-      .then((r) => r.json())
-      .then((data) => {
-        if (Array.isArray(data)) setMarkets(data);
-      })
-      .catch(() => {});
-  }, []);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -300,31 +285,6 @@ export default function App() {
             >
               Contact
             </a>
-          </div>
-        </div>
-
-        {/* Ultra-Slim Live Market Bar (uses /api/markets on Vercel) */}
-        <div className="border-t border-white/[0.05] bg-[#06080c]/90">
-          <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-x-auto px-4 py-2 text-[11px] sm:justify-center sm:gap-10 sm:px-8">
-            {markets.map((item) => (
-              <div key={item.label} className="flex shrink-0 items-center gap-2">
-                <span className="h-1 w-1 rounded-full bg-[#e5c76b]/70"></span>
-                <span className="font-medium tracking-wide text-slate-300">
-                  {item.label}
-                </span>
-                <span className="font-mono text-white">{item.price}</span>
-                {item.changePct !== null && (
-                  <span
-                    className={`font-mono text-[10px] ${
-                      Number(item.changePct) >= 0 ? "text-emerald-400" : "text-rose-400"
-                    }`}
-                  >
-                    {Number(item.changePct) >= 0 ? "+" : ""}
-                    {item.changePct}%
-                  </span>
-                )}
-              </div>
-            ))}
           </div>
         </div>
       </nav>
