@@ -15,7 +15,6 @@ const MARKET_SNAPSHOT = [
   { label: "GOLD", tag: "COMMODITY", href: "https://www.mcxindia.com/" },
 ];
 
-
 const CORE_THEMES = [
   {
     code: "01",
