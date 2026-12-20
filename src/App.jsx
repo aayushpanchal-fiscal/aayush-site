@@ -2,17 +2,9 @@ import React, { useState, useEffect, useMemo } from "react";
 
 const FOCUS_WORDS = [
   "Finance & Markets",
+  "Accounting & Tax",
   "Business Models",
   "Venture Building",
-  "Chartered Accountancy",
-];
-
-// Minimal non-TradingView market indicators (clean, zero white-flash)
-const MARKET_SNAPSHOT = [
-  { label: "SENSEX", tag: "BSE", href: "https://www.bseindia.com/" },
-  { label: "NIFTY 50", tag: "NSE", href: "https://www.nseindia.com/" },
-  { label: "USD / INR", tag: "FX", href: "https://www.rbi.org.in/" },
-  { label: "GOLD", tag: "COMMODITY", href: "https://www.mcxindia.com/" },
 ];
 
 const CORE_THEMES = [
@@ -35,6 +27,33 @@ const CORE_THEMES = [
     code: "04",
     title: "Digital Systems",
     desc: "Combining financial thinking with clean web interfaces and practical tools that reduce friction and save time.",
+  },
+];
+
+const SERVICES_LIST = [
+  {
+    code: "01",
+    title: "Accounting & Tally",
+    desc: "Day-to-day bookkeeping, sales & purchase entries, inventory tracking, bank reconciliation, and financial statement preparation in Tally.",
+    items: ["Ledger & Group Setup", "Bank Reconciliation (BRS)", "P&L & Balance Sheet"],
+  },
+  {
+    code: "02",
+    title: "GST Compliance",
+    desc: "End-to-end GST registration and regular return filing support with GSTR-2B reconciliation for small businesses, e-commerce sellers, and restaurants.",
+    items: ["GST Registration", "GSTR-1 & GSTR-3B Filing", "2B vs Books Reconciliation"],
+  },
+  {
+    code: "03",
+    title: "Income Tax Filing",
+    desc: "ITR filing assistance across ITR-1 to ITR-4 for salaried individuals, proprietors, professionals, and capital gains/trading income.",
+    items: ["ITR-1 to ITR-4 Filing", "Capital Gains & F&O", "Basic Tax Planning"],
+  },
+  {
+    code: "04",
+    title: "Business Registrations",
+    desc: "Documentation and portal filing support to get your business registered cleanly and compliantly.",
+    items: ["Proprietorship & Partnership", "Private Limited / MSME", "IEC & HUF Setup"],
   },
 ];
 
@@ -105,7 +124,7 @@ const GOV_PORTALS = [
 const SOCIAL_LINKS = [
   { name: "LinkedIn", handle: "linkedin.com/in/your-handle", href: "https://www.linkedin.com/" },
   { name: "Instagram", handle: "@aayushpanchal._", href: "https://instagram.com/aayushpanchal._" },
-  { name: "X (Twitter)", handle: "@aayushpanchal__", href: "https://x.com/aayushpanchal__" },
+  { name: "X (Twitter)", handle: "@yourhandle", href: "https://x.com/" },
 ];
 
 // Replace with your real Web3Forms key from https://web3forms.com
@@ -116,11 +135,27 @@ export default function App() {
   const [time, setTime] = useState("");
   const [copied, setCopied] = useState(false);
 
+  const [markets, setMarkets] = useState([
+    { label: "SENSEX", price: "—", changePct: null },
+    { label: "NIFTY 50", price: "—", changePct: null },
+    { label: "USD/INR", price: "—", changePct: null },
+    { label: "GOLD", price: "—", changePct: null },
+  ]);
+
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
   const [formStatus, setFormStatus] = useState("idle");
   const [statusMsg, setStatusMsg] = useState("");
 
   const email = "hello@aayushpanchal.com";
+
+  useEffect(() => {
+    fetch("/api/markets")
+      .then((r) => r.json())
+      .then((data) => {
+        if (Array.isArray(data)) setMarkets(data);
+      })
+      .catch(() => {});
+  }, []);
 
   useEffect(() => {
     const t = setInterval(() => {
@@ -220,6 +255,7 @@ export default function App() {
 
           <div className="hidden items-center gap-7 text-xs font-medium text-slate-400 md:flex">
             <a href="#about" className="transition hover:text-[#e5c76b]">About</a>
+            <a href="#services" className="transition hover:text-[#e5c76b]">Services</a>
             <a href="#notes" className="transition hover:text-[#e5c76b]">Notes</a>
             <a href="#reading" className="transition hover:text-[#e5c76b]">Reading</a>
             <a href="#portals" className="transition hover:text-[#e5c76b]">Directory</a>
@@ -238,25 +274,27 @@ export default function App() {
           </div>
         </div>
 
-        {/* Ultra-Slim Custom Market Bar (No TradingView bloat) */}
+        {/* Ultra-Slim Live Market Bar (uses /api/markets on Vercel) */}
         <div className="border-t border-white/[0.05] bg-[#06080c]/90">
           <div className="mx-auto flex max-w-6xl items-center justify-between gap-4 overflow-x-auto px-4 py-2 text-[11px] sm:justify-center sm:gap-10 sm:px-8">
-            {MARKET_SNAPSHOT.map((item) => (
-              <a
-                key={item.label}
-                href={item.href}
-                target="_blank"
-                rel="noreferrer"
-                className="group flex shrink-0 items-center gap-2 text-slate-400 transition hover:text-white"
-              >
+            {markets.map((item) => (
+              <div key={item.label} className="flex shrink-0 items-center gap-2">
                 <span className="h-1 w-1 rounded-full bg-[#e5c76b]/70"></span>
-                <span className="font-medium tracking-wide text-slate-200 group-hover:text-[#e5c76b]">
+                <span className="font-medium tracking-wide text-slate-300">
                   {item.label}
                 </span>
-                <span className="text-[10px] tracking-wider text-slate-500 uppercase">
-                  {item.tag} ↗
-                </span>
-              </a>
+                <span className="font-mono text-white">{item.price}</span>
+                {item.changePct !== null && (
+                  <span
+                    className={`font-mono text-[10px] ${
+                      Number(item.changePct) >= 0 ? "text-emerald-400" : "text-rose-400"
+                    }`}
+                  >
+                    {Number(item.changePct) >= 0 ? "+" : ""}
+                    {item.changePct}%
+                  </span>
+                )}
+              </div>
             ))}
           </div>
         </div>
@@ -282,7 +320,7 @@ export default function App() {
             </h1>
 
             <p className="animate-fade-up delay-200 mt-5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and building things that last.
+              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
             </p>
 
             <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
@@ -297,10 +335,10 @@ export default function App() {
 
             <div className="animate-fade-up delay-300 mt-9 flex flex-wrap items-center justify-center gap-3.5">
               <a
-                href="#about"
+                href="#services"
                 className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
               >
-                Explore ↓
+                Explore Services ↓
               </a>
               <a
                 href="#contact"
@@ -322,7 +360,7 @@ export default function App() {
               Learning numbers, studying business.
             </h2>
             <p className="mt-5 text-sm leading-relaxed text-slate-300 sm:text-base">
-              I am Aayush Panchal — currently pursuing Chartered Accountancy while exploring how real businesses operate, price, scale, and manage capital. This page is my minimal corner on the internet to share the ideas, books, and resources I keep coming back to.
+              I am Aayush Panchal — currently pursuing Chartered Accountancy while exploring how real businesses operate, manage compliance, price, and scale. This page is my minimal corner on the internet for practical support, ideas, books, and resources I keep coming back to.
             </p>
           </div>
         </section>
@@ -352,11 +390,55 @@ export default function App() {
           </div>
         </section>
 
-        {/* 03 — SELECTED NOTES & SHORT OBSERVATIONS */}
+        {/* 03 — PRACTICAL SERVICES */}
+        <section id="services" className="border-t border-white/[0.06] py-16 sm:py-24">
+          <div className="mb-12 text-center">
+            <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
+              03 / Practical Support
+            </p>
+            <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
+              Services I Offer
+            </h2>
+            <p className="mx-auto mt-3 max-w-xl text-sm text-slate-400">
+              Hands-on compliance, bookkeeping, and registration assistance for individuals, freelancers, and growing businesses.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+            {SERVICES_LIST.map((service) => (
+              <div
+                key={service.code}
+                className="flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 backdrop-blur-sm transition hover:border-[#e5c76b]/35"
+              >
+                <div>
+                  <span className="font-mono text-xs text-[#e5c76b]">{service.code}</span>
+                  <h3 className="mt-2.5 text-lg font-medium text-white">{service.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-slate-400">{service.desc}</p>
+                </div>
+                <div className="mt-5 flex flex-wrap gap-2 border-t border-white/[0.06] pt-4">
+                  {service.items.map((tag) => (
+                    <span
+                      key={tag}
+                      className="rounded-full border border-[#e5c76b]/20 bg-[#e5c76b]/[0.06] px-3 py-1 text-[10px] font-medium text-[#e5c76b]"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-6 text-center text-[11px] text-slate-500">
+            *Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
+          </p>
+        </section>
+
+        {/* 04 — SELECTED NOTES & SHORT OBSERVATIONS */}
         <section id="notes" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              03 / Selected Notes
+              04 / Selected Notes
             </p>
             <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
               Short Observations
@@ -392,11 +474,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 04 — CURATED READING LIST */}
+        {/* 05 — CURATED READING LIST */}
         <section id="reading" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              04 / Library
+              05 / Library
             </p>
             <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
               Curated Reading List
@@ -423,11 +505,11 @@ export default function App() {
           </div>
         </section>
 
-        {/* 05 — OFFICIAL PORTALS DIRECTORY */}
+        {/* 06 — OFFICIAL PORTALS DIRECTORY */}
         <section id="portals" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              05 / Bookmarks
+              06 / Bookmarks
             </p>
             <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
               Official Indian Portals
@@ -458,18 +540,18 @@ export default function App() {
           </div>
         </section>
 
-        {/* 06 — CONTACT & SOCIALS (LinkedIn, Instagram, X) */}
+        {/* 07 — CONTACT & SOCIALS (LinkedIn, Instagram, X) */}
         <section id="contact" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-                06 / Contact
+                07 / Contact
               </p>
               <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-5xl">
                 Let's connect.
               </h2>
               <p className="mt-4 max-w-md text-sm leading-relaxed text-slate-400">
-                Always open to thoughtful conversations around finance, business, and new ideas.
+                Always open to thoughtful conversations around finance, compliance support, business, and new ideas.
               </p>
 
               <div className="mt-8 space-y-3 text-sm">
