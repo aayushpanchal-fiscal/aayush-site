@@ -120,11 +120,40 @@ const GOV_PORTALS = [
   { name: "IP India", tag: "Trademarks", href: "https://ipindia.gov.in/", desc: "Brand search & trademark classes" },
 ];
 
-// Update LinkedIn and X links with your actual handles
+// Bas href mein apne actual LinkedIn aur X profile links daal dena
 const SOCIAL_LINKS = [
-  { name: "LinkedIn", handle: "linkedin.com/in/your-handle", href: "https://www.linkedin.com/" },
-  { name: "Instagram", handle: "@aayushpanchal._", href: "https://instagram.com/aayushpanchal._" },
-  { name: "X (Twitter)", handle: "@yourhandle", href: "https://x.com/" },
+  {
+    name: "LinkedIn",
+    label: "Connect on LinkedIn",
+    href: "https://www.linkedin.com/",
+    icon: (
+      <svg className="h-4 w-4 text-[#e5c76b]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.88 8.56a1.68 1.68 0 0 0 1.68-1.68c0-.93-.75-1.69-1.68-1.69a1.69 1.69 0 0 0-1.69 1.69c0 .93.76 1.68 1.69 1.68m1.39 9.94v-8.37H5.5v8.37h2.77z" />
+      </svg>
+    ),
+  },
+  {
+    name: "Instagram",
+    label: "Connect on Instagram",
+    href: "https://instagram.com/aayushpanchal._",
+    icon: (
+      <svg className="h-4 w-4 text-[#e5c76b]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+        <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+        <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+        <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+      </svg>
+    ),
+  },
+  {
+    name: "X",
+    label: "Connect on X",
+    href: "https://x.com/",
+    icon: (
+      <svg className="h-4 w-4 text-[#e5c76b]" fill="currentColor" viewBox="0 0 24 24">
+        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+      </svg>
+    ),
+  },
 ];
 
 // Replace with your real Web3Forms key from https://web3forms.com
@@ -540,7 +569,7 @@ export default function App() {
           </div>
         </section>
 
-        {/* 07 — CONTACT & SOCIALS (LinkedIn, Instagram, X) */}
+        {/* 07 — CONTACT & SOCIALS (Icons + Clean Action Labels) */}
         <section id="contact" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
@@ -555,12 +584,21 @@ export default function App() {
               </p>
 
               <div className="mt-8 space-y-3 text-sm">
-                <div className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5">
-                  <div>
-                    <p className="text-[10px] tracking-wider text-slate-500 uppercase">Email</p>
-                    <a href={`mailto:${email}`} className="text-slate-200 hover:text-white">
-                      {email}
-                    </a>
+                {/* Email Card with Icon */}
+                <div className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 transition hover:border-[#e5c76b]/30">
+                  <div className="flex items-center gap-3.5">
+                    <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e5c76b]/20 bg-[#e5c76b]/10">
+                      <svg className="h-4 w-4 text-[#e5c76b]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
+                        <rect width="20" height="16" x="2" y="4" rx="2" />
+                        <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <p className="text-[10px] tracking-wider text-slate-500 uppercase">Email</p>
+                      <a href={`mailto:${email}`} className="text-slate-200 hover:text-white">
+                        {email}
+                      </a>
+                    </div>
                   </div>
                   <button
                     onClick={handleCopyEmail}
@@ -570,21 +608,26 @@ export default function App() {
                   </button>
                 </div>
 
+                {/* Social Cards with Logos + Action Labels */}
                 {SOCIAL_LINKS.map((social) => (
                   <a
                     key={social.name}
                     href={social.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 transition hover:border-[#e5c76b]/40"
+                    className="group flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 transition hover:border-[#e5c76b]/40 hover:bg-white/[0.04]"
                   >
-                    <div>
-                      <p className="text-[10px] tracking-wider text-slate-500 uppercase">
-                        {social.name}
-                      </p>
-                      <p className="text-slate-200">{social.handle}</p>
+                    <div className="flex items-center gap-3.5">
+                      <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e5c76b]/20 bg-[#e5c76b]/10">
+                        {social.icon}
+                      </div>
+                      <span className="font-medium text-slate-200 group-hover:text-white">
+                        {social.label}
+                      </span>
                     </div>
-                    <span className="text-[#e5c76b]">↗</span>
+                    <span className="text-[#e5c76b] transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5">
+                      ↗
+                    </span>
                   </a>
                 ))}
               </div>
