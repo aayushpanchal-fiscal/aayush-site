@@ -105,7 +105,7 @@ const GOV_PORTALS = [
 const SOCIAL_LINKS = [
   { name: "LinkedIn", handle: "linkedin.com/in/your-handle", href: "https://www.linkedin.com/" },
   { name: "Instagram", handle: "@aayushpanchal._", href: "https://instagram.com/aayushpanchal._" },
-  { name: "X (Twitter)", handle: "@yourhandle", href: "https://x.com/" },
+  { name: "X (Twitter)", handle: "@aayushpanchal__", href: "https://x.com/" },
 ];
 
 // Replace with your real Web3Forms key from https://web3forms.com
