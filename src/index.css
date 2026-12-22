@@ -63,3 +63,57 @@ body {
   color: transparent;
   animation: goldShimmer 6.5s linear infinite;
 }
+
+/* Finance Luxury Gold Shimmer Text */
+.hero-name-shimmer {
+  background: linear-gradient(
+    110deg,
+    #f8fafc 20%,
+    #e5c158 45%,
+    #fef08a 50%,
+    #e5c158 55%,
+    #f8fafc 80%
+  );
+  background-size: 250% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: goldShimmer 6s ease-in-out infinite, heroFadeUp 0.9s ease-out forwards;
+}
+
+@keyframes goldShimmer {
+  0% {
+    background-position: 100% center;
+  }
+  50% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 100% center;
+  }
+}
+
+@keyframes heroFadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Optional: Thin Gold Line Reveal below Name */
+.hero-gold-line {
+  height: 2px;
+  width: 0;
+  background: linear-gradient(90deg, #d4af37, transparent);
+  animation: lineExpand 1.2s ease-out 0.4s forwards;
+}
+
+@keyframes lineExpand {
+  to {
+    width: 120px;
+  }
+}

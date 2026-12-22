@@ -304,9 +304,10 @@ export default function App() {
               Welcome to the Digital Desk
             </div>
 
-            <h1 className="animate-fade-up delay-100 font-serif-display text-5xl leading-[1.06] font-medium tracking-tight sm:text-7xl">
-              <span className="text-gold-shimmer">Aayush Panchal</span>
-            </h1>
+            <h1 className="hero-name-shimmer text-5xl md:text-7xl font-bold tracking-tight">
+  Aayush Panchal
+</h1>
+<div className="hero-gold-line mt-4 mb-6"></div>
 
             <p className="animate-fade-up delay-200 mt-5 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
