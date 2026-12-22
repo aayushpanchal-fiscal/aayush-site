@@ -727,6 +727,3 @@ export default function App() {
     </div>
   );
 }
-```[cite: 3]
-
-Save karke browser mein check kar lo — kaisa lag raha hai?
