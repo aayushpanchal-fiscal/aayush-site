@@ -278,18 +278,17 @@ export default function App() {
       </nav>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* HERO: name + T-account */}
-        <header className="grid min-h-[78vh] items-center gap-12 py-14 lg:grid-cols-[1.15fr_1fr]">
-          <div>
-            <h1 className="font-serif-display hero-name-shimmer text-6xl leading-[1.05] tracking-tight sm:text-8xl">
-              Aayush<br />Panchal
-            </h1>
-            <div className="hero-gold-line mt-5"></div>
-            <div className="hero-gold-line mt-1"></div>
-            <p className="animate-fade-up delay-200 mt-7 max-w-md text-base leading-relaxed text-slate-300">
-              Pursuing Chartered Accountancy (Foundation) and B.Com. Learning how money is recorded, taxed and turned into businesses.
+        {/* HERO: full-width name */}
+        <header className="flex min-h-[80vh] flex-col justify-center py-14">
+          <h1 className="font-serif-display hero-name-shimmer text-[clamp(4rem,19vw,13rem)] leading-[0.95] tracking-tight">
+            <span className="block">Aayush</span>
+            <span className="block text-right">Panchal</span>
+          </h1>
+          <div className="animate-fade-up delay-200 mt-10 grid gap-8 border-t border-[#e5c76b]/40 pt-8 md:grid-cols-[1fr_auto] md:items-center">
+            <p className="font-serif-display max-w-xl text-xl leading-relaxed text-slate-200 sm:text-2xl">
+              Pursuing Chartered Accountancy, with a curiosity for finance, business and the systems behind them.
             </p>
-            <div className="animate-fade-up delay-300 mt-9 flex flex-col gap-3 sm:flex-row">
+            <div className="flex flex-col gap-3 sm:flex-row">
               <a href="#services" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] transition hover:bg-[#f0d88b]">
                 Explore services
               </a>
@@ -298,32 +297,6 @@ export default function App() {
               </a>
             </div>
           </div>
-
-          <figure className="animate-fade-up delay-300 rounded-2xl border border-[#e5c76b]/20 bg-[#0e121b] p-5 sm:p-7">
-            <figcaption className="font-serif-display border-b-2 border-[#e5c76b]/70 pb-3 text-center text-xl text-white">
-              Aayush’s T-account
-            </figcaption>
-            <div className="grid grid-cols-2 divide-x-2 divide-[#e5c76b]/70">
-              {[
-                ["Studying", ["CA Foundation", "B.Com", "Accounting", "Taxation"], "pr-4"],
-                ["Exploring", ["Finance", "Business models", "Venture building", "Digital systems"], "pl-4"],
-              ].map(([head, rows, pad]) => (
-                <div key={head} className={pad}>
-                  <h2 className="py-3 text-sm font-semibold text-[#e5c76b]">{head}</h2>
-                  <ul>
-                    {rows.map((r) => (
-                      <li key={r} className="flex min-h-[52px] items-center border-t border-white/[0.07] text-sm text-slate-300 transition hover:text-white">
-                        {r}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
-            </div>
-            <p className="border-t-4 border-double border-[#e5c76b]/70 pt-3 text-center text-xs text-slate-400">
-              Still open. More entries to come.
-            </p>
-          </figure>
         </header>
 
         {/* 01 — ABOUT ME */}
