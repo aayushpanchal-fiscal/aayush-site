@@ -1,3 +1,4 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@400;700&display=swap");
 @import "tailwindcss";
 
 html {
@@ -8,7 +9,7 @@ html {
 
 body {
   font-family: "Inter", system-ui, -apple-system, sans-serif;
-  overflow-x: hidden;
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -42,27 +43,6 @@ body {
 .delay-100 { animation-delay: 0.08s; }
 .delay-200 { animation-delay: 0.16s; }
 .delay-300 { animation-delay: 0.24s; }
-
-@keyframes goldShimmer {
-  0% { background-position: 0% 50%; }
-  100% { background-position: 200% 50%; }
-}
-
-.text-gold-shimmer {
-  background: linear-gradient(
-    90deg,
-    #cbd5e1 0%,
-    #f8fafc 28%,
-    #e5c76b 50%,
-    #f8fafc 72%,
-    #cbd5e1 100%
-  );
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
-  animation: goldShimmer 6.5s linear infinite;
-}
 
 /* Finance Luxury Gold Shimmer Text */
 .hero-name-shimmer {
@@ -116,4 +96,13 @@ body {
   to {
     width: 120px;
   }
+}
+
+:focus-visible { outline: 2px solid #e5c76b; outline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .animate-fade-up { opacity: 1; }
+  .hero-gold-line { width: 120px; }
 }

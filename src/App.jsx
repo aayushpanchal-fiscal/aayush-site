@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useMemo } from "react";
+import { useState, useEffect } from "react";
 
 const FOCUS_WORDS = [
   "Finance & Markets",
@@ -156,14 +156,12 @@ const SOCIAL_LINKS = [
   },
 ];
 
-// Replace with your real Web3Forms key from https://web3forms.com
-const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+// Key .env mein rakhein: VITE_WEB3FORMS_KEY=...
+const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 export default function App() {
   const [focusIdx, setFocusIdx] = useState(0);
   const [time, setTime] = useState("");
-  const [liveTime, setLiveTime] = useState("");
-  const [liveDate, setLiveDate] = useState("");
   const [copied, setCopied] = useState(false);
 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -190,36 +188,16 @@ export default function App() {
           hour12: true,
         })
       );
-      setLiveTime(
-        now.toLocaleTimeString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })
-      );
-      setLiveDate(
-        now.toLocaleDateString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        })
-      );
     };
     updateClock();
-    const id = setInterval(updateClock, 1000);
+    const id = setInterval(updateClock, 15000);
     return () => clearInterval(id);
   }, []);
 
-  const fyLabel = useMemo(() => {
-    const now = new Date();
-    const y = now.getFullYear();
-    const m = now.getMonth();
-    const start = m >= 3 ? y : y - 1;
-    return `FY ${start}–${String(start + 1).slice(-2)}`;
-  }, []);
+  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit" })
+    .format(new Date()).split("-").map(Number);
+  const start = m >= 4 ? y : y - 1;
+  const fyLabel = `FY ${start}–${String(start + 1).slice(-2)}`;
 
   const handleCopyEmail = async () => {
     try {
@@ -236,12 +214,13 @@ export default function App() {
     setFormStatus("sending");
     setStatusMsg("");
 
-    if (WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      setTimeout(() => {
-        setFormStatus("success");
-        setStatusMsg("Message ready! Add your Web3Forms key in App.jsx to receive emails in your inbox.");
-        setFormData({ name: "", email: "", message: "" });
-      }, 700);
+    if (e.target.botcheck.checked) return;
+
+    if (!WEB3FORMS_KEY) {
+      const body = `${formData.message}\n\n${formData.name} (${formData.email})`;
+      window.location.href = `mailto:${email}?subject=${encodeURIComponent("Website message")}&body=${encodeURIComponent(body)}`;
+      setFormStatus("success");
+      setStatusMsg("Your email app should open. Press send there to deliver the message.");
       return;
     }
 
@@ -264,7 +243,7 @@ export default function App() {
         setFormData({ name: "", email: "", message: "" });
       } else {
         setFormStatus("error");
-        setStatusMsg(data.message || "Something went wrong.");
+        setStatusMsg(`Message not sent. Please email ${email}.`);
       }
     } catch {
       setFormStatus("error");
@@ -273,7 +252,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#090b10] text-slate-100 bg-luxury-grid selection:bg-[#e5c76b]/20 selection:text-white">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-[#090b10] text-slate-100 bg-luxury-grid selection:bg-[#e5c76b]/20 selection:text-white">
       {/* Warm Gold Ambient Glow */}
       <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 flex justify-center">
         <div className="h-[440px] w-[860px] rounded-full bg-[#e5c76b]/[0.06] blur-[150px]" />
@@ -305,6 +284,11 @@ export default function App() {
               Contact
             </a>
           </div>
+        </div>
+        <div className="flex justify-between px-4 pb-1 text-xs text-slate-400 md:hidden">
+          {[["about", "About"], ["services", "Services"], ["notes", "Notes"], ["reading", "Reading"], ["portals", "Directory"]].map(([id, label]) => (
+            <a key={id} href={`#${id}`} className="py-2 hover:text-[#e5c76b]">{label}</a>
+          ))}
         </div>
       </nav>
 
@@ -363,7 +347,7 @@ export default function App() {
         </header>
 
         {/* 01 — ABOUT ME */}
-        <section id="about" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="about" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               01 / About
@@ -378,7 +362,7 @@ export default function App() {
         </section>
 
         {/* 02 — CORE FOCUS AREAS */}
-        <section id="themes" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="themes" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               02 / What I Explore
@@ -403,7 +387,7 @@ export default function App() {
         </section>
 
         {/* 03 — PRACTICAL SERVICES */}
-        <section id="services" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="services" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               03 / Practical Support
@@ -442,12 +426,12 @@ export default function App() {
           </div>
 
           <p className="mt-6 text-center text-[11px] text-slate-500">
-            *Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
+            *I am pursuing Chartered Accountancy and am not a Chartered Accountant. Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
           </p>
         </section>
 
         {/* 04 — SELECTED NOTES & SHORT OBSERVATIONS */}
-        <section id="notes" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="notes" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               04 / Selected Notes
@@ -487,7 +471,7 @@ export default function App() {
         </section>
 
         {/* 05 — CURATED READING LIST */}
-        <section id="reading" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="reading" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               05 / Library
@@ -510,7 +494,7 @@ export default function App() {
                   </p>
                 </div>
                 <p className="mt-4 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-slate-400">
-                  “{book.takeaway}”
+                  {book.takeaway}
                 </p>
               </div>
             ))}
@@ -518,7 +502,7 @@ export default function App() {
         </section>
 
         {/* 06 — OFFICIAL PORTALS DIRECTORY */}
-        <section id="portals" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="portals" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               06 / Bookmarks
@@ -553,7 +537,7 @@ export default function App() {
         </section>
 
         {/* 07 — CONTACT & SOCIALS (Icons + Clean Action Labels) */}
-        <section id="contact" className="border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="contact" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
@@ -629,6 +613,9 @@ export default function App() {
                 <input
                   required
                   type="text"
+                  name="name"
+                  aria-label="Your name"
+                  autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your Name"
@@ -638,6 +625,9 @@ export default function App() {
                 <input
                   required
                   type="email"
+                  name="email"
+                  aria-label="Your email"
+                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="Your Email"
@@ -645,6 +635,8 @@ export default function App() {
                 />
 
                 <textarea
+                  name="message"
+                  aria-label="Your message"
                   required
                   rows="4"
                   value={formData.message}
@@ -652,6 +644,8 @@ export default function App() {
                   placeholder="Write your message..."
                   className="w-full resize-none rounded-xl border border-white/10 bg-[#090b10]/80 px-4 py-3 text-sm text-white outline-none transition focus:border-[#e5c76b]/60"
                 />
+
+                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
                 <button
                   type="submit"
@@ -663,6 +657,7 @@ export default function App() {
 
                 {statusMsg && (
                   <p
+                    role="status"
                     className={`text-center text-xs ${
                       formStatus === "success" ? "text-[#e5c76b]" : "text-rose-400"
                     }`}
