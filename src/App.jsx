@@ -75,24 +75,6 @@ const SELECTED_NOTES = [
   },
 ];
 
-const READING_LIST = [
-  {
-    title: "The Psychology of Money",
-    author: "Morgan Housel",
-    takeaway: "Behaviour and patience often matter more than pure spreadsheets when compounding capital.",
-  },
-  {
-    title: "Zero to One",
-    author: "Peter Thiel",
-    takeaway: "Building something genuinely distinct creates far more durable value than competing on thin margins.",
-  },
-  {
-    title: "The Almanack of Naval Ravikant",
-    author: "Eric Jorgenson",
-    takeaway: "A sharp perspective on leverage, clear judgment, and long-term compounding in work and life.",
-  },
-];
-
 const MACRO_CONTEXT = [
   {
     metric: "4.3%",
@@ -120,7 +102,6 @@ const GOV_PORTALS = [
   { name: "IP India", tag: "Trademarks", href: "https://ipindia.gov.in/", desc: "Brand search & trademark classes" },
 ];
 
-// Bas href mein apne actual LinkedIn aur X profile links daal dena
 const SOCIAL_LINKS = [
   {
     name: "LinkedIn",
@@ -156,17 +137,14 @@ const SOCIAL_LINKS = [
   },
 ];
 
-// Replace with your real Web3Forms key from https://web3forms.com
-const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
+const WEB3FORMS_KEY = "9117b97a-b836-4866-bbc5-85fd0b4ef831";
 
 export default function App() {
   const [focusIdx, setFocusIdx] = useState(0);
   const [time, setTime] = useState("");
-  const [liveTime, setLiveTime] = useState("");
-  const [liveDate, setLiveDate] = useState("");
   const [copied, setCopied] = useState(false);
 
-  const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+  const [formData, setFormData] = useState({ name: "", email: "", message: "", botcheck: false });
   const [formStatus, setFormStatus] = useState("idle");
   const [statusMsg, setStatusMsg] = useState("");
 
@@ -188,23 +166,6 @@ export default function App() {
           hour: "2-digit",
           minute: "2-digit",
           hour12: true,
-        })
-      );
-      setLiveTime(
-        now.toLocaleTimeString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })
-      );
-      setLiveDate(
-        now.toLocaleDateString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
         })
       );
     };
@@ -233,17 +194,10 @@ export default function App() {
 
   const handleFormSubmit = async (e) => {
     e.preventDefault();
+    if (formData.botcheck) return; // Honeypot spam check
+
     setFormStatus("sending");
     setStatusMsg("");
-
-    if (WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
-      setTimeout(() => {
-        setFormStatus("success");
-        setStatusMsg("Message ready! Add your Web3Forms key in App.jsx to receive emails in your inbox.");
-        setFormData({ name: "", email: "", message: "" });
-      }, 700);
-      return;
-    }
 
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -251,24 +205,26 @@ export default function App() {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Message from ${formData.name}`,
-          from_name: formData.name,
+          subject: `New Inquiry from ${formData.name} — aayushpanchal.com`,
+          from_name: "Aayush Panchal Digital Desk",
+          name: formData.name,
           email: formData.email,
+          replyto: formData.email,
           message: formData.message,
         }),
       });
       const data = await res.json();
       if (data.success) {
         setFormStatus("success");
-        setStatusMsg("Message sent. I will get back to you soon.");
-        setFormData({ name: "", email: "", message: "" });
+        setStatusMsg("Message sent! I will get back to you soon.");
+        setFormData({ name: "", email: "", message: "", botcheck: false });
       } else {
         setFormStatus("error");
-        setStatusMsg(data.message || "Something went wrong.");
+        setStatusMsg(data.message || "Something went wrong. Please try again.");
       }
     } catch {
       setFormStatus("error");
-      setStatusMsg("Network error. Please email directly.");
+      setStatusMsg("Network error. Please email hello@aayushpanchal.com directly.");
     }
   };
 
@@ -290,7 +246,6 @@ export default function App() {
             <a href="#about" className="transition hover:text-[#e5c76b]">About</a>
             <a href="#services" className="transition hover:text-[#e5c76b]">Services</a>
             <a href="#notes" className="transition hover:text-[#e5c76b]">Notes</a>
-            <a href="#reading" className="transition hover:text-[#e5c76b]">Reading</a>
             <a href="#portals" className="transition hover:text-[#e5c76b]">Directory</a>
           </div>
 
@@ -309,10 +264,8 @@ export default function App() {
       </nav>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* EXECUTIVE SPLIT HERO WITH DIGITAL DESK CARD */}
         {/* CLEAN CENTERED LUXURY HERO */}
         <header className="relative flex min-h-[78vh] flex-col items-center justify-center py-20 text-center">
-          {/* Subtle Watermark */}
           <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
             <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.03] sm:text-[24rem]">
               AP
@@ -442,7 +395,7 @@ export default function App() {
           </div>
 
           <p className="mt-6 text-center text-[11px] text-slate-500">
-           *I am currently pursuing Chartered Accountancy and am not a qualified CA. Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
+            *I am currently pursuing Chartered Accountancy and am not a qualified CA. Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
           </p>
         </section>
 
@@ -472,7 +425,6 @@ export default function App() {
             ))}
           </div>
 
-          {/* Macro Context */}
           <div className="mt-10 grid grid-cols-1 gap-4 rounded-3xl border border-white/[0.07] bg-white/[0.02] p-6 sm:grid-cols-3 sm:p-8">
             {MACRO_CONTEXT.map((m) => (
               <div key={m.label} className="text-center sm:text-left">
@@ -486,11 +438,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* 06 — OFFICIAL PORTALS DIRECTORY */}
+
+        {/* 05 — OFFICIAL PORTALS DIRECTORY */}
         <section id="portals" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              06 / Bookmarks
+              05 / Bookmarks
             </p>
             <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
               Official Indian Portals
@@ -521,12 +474,12 @@ export default function App() {
           </div>
         </section>
 
-        {/* 07 — CONTACT & SOCIALS (Icons + Clean Action Labels) */}
+        {/* 06 — CONTACT & SOCIALS */}
         <section id="contact" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-                07 / Contact
+                06 / Contact
               </p>
               <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-5xl">
                 Let's connect.
@@ -536,7 +489,6 @@ export default function App() {
               </p>
 
               <div className="mt-8 space-y-3 text-sm">
-                {/* Email Card with Icon */}
                 <div className="flex items-center justify-between rounded-xl border border-white/[0.07] bg-white/[0.02] px-4 py-3.5 transition hover:border-[#e5c76b]/30">
                   <div className="flex items-center gap-3.5">
                     <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-[#e5c76b]/20 bg-[#e5c76b]/10">
@@ -560,7 +512,6 @@ export default function App() {
                   </button>
                 </div>
 
-                {/* Social Cards with Logos + Action Labels */}
                 {SOCIAL_LINKS.map((social) => (
                   <a
                     key={social.name}
@@ -594,10 +545,21 @@ export default function App() {
                 Drop a quick note below.
               </p>
 
+              {/* Hidden Honeypot Spam Protection */}
+              <input
+                type="checkbox"
+                name="botcheck"
+                className="hidden"
+                style={{ display: "none" }}
+                checked={formData.botcheck}
+                onChange={(e) => setFormData({ ...formData, botcheck: e.target.checked })}
+              />
+
               <div className="mt-6 space-y-4">
                 <input
                   required
                   type="text"
+                  name="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your Name"
@@ -607,6 +569,7 @@ export default function App() {
                 <input
                   required
                   type="email"
+                  name="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="Your Email"
@@ -616,6 +579,7 @@ export default function App() {
                 <textarea
                   required
                   rows="4"
+                  name="message"
                   value={formData.message}
                   onChange={(e) => setFormData({ ...formData, message: e.target.value })}
                   placeholder="Write your message..."

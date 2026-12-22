@@ -81,18 +81,6 @@ body {
   animation: goldShimmer 6s ease-in-out infinite, heroFadeUp 0.9s ease-out forwards;
 }
 
-@keyframes goldShimmer {
-  0% {
-    background-position: 100% center;
-  }
-  50% {
-    background-position: 0% center;
-  }
-  100% {
-    background-position: 100% center;
-  }
-}
-
 @keyframes heroFadeUp {
   from {
     opacity: 0;
