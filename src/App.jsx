@@ -1,4 +1,11 @@
-import { useState, useEffect } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+
+const FOCUS_WORDS = [
+  "Finance & Markets",
+  "Accounting & Tax",
+  "Business Models",
+  "Venture Building",
+];
 
 const CORE_THEMES = [
   {
@@ -149,11 +156,14 @@ const SOCIAL_LINKS = [
   },
 ];
 
-// Key .env mein rakhein: VITE_WEB3FORMS_KEY=...
-const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+// Replace with your real Web3Forms key from https://web3forms.com
+const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 
 export default function App() {
+  const [focusIdx, setFocusIdx] = useState(0);
   const [time, setTime] = useState("");
+  const [liveTime, setLiveTime] = useState("");
+  const [liveDate, setLiveDate] = useState("");
   const [copied, setCopied] = useState(false);
 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -161,6 +171,13 @@ export default function App() {
   const [statusMsg, setStatusMsg] = useState("");
 
   const email = "hello@aayushpanchal.com";
+
+  useEffect(() => {
+    const t = setInterval(() => {
+      setFocusIdx((prev) => (prev + 1) % FOCUS_WORDS.length);
+    }, 2600);
+    return () => clearInterval(t);
+  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -173,16 +190,36 @@ export default function App() {
           hour12: true,
         })
       );
+      setLiveTime(
+        now.toLocaleTimeString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+          hour12: true,
+        })
+      );
+      setLiveDate(
+        now.toLocaleDateString("en-IN", {
+          timeZone: "Asia/Kolkata",
+          day: "2-digit",
+          month: "short",
+          year: "numeric",
+        })
+      );
     };
     updateClock();
-    const id = setInterval(updateClock, 15000);
+    const id = setInterval(updateClock, 1000);
     return () => clearInterval(id);
   }, []);
 
-  const [y, m] = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Kolkata", year: "numeric", month: "2-digit" })
-    .format(new Date()).split("-").map(Number);
-  const start = m >= 4 ? y : y - 1;
-  const fyLabel = `FY ${start}–${String(start + 1).slice(-2)}`;
+  const fyLabel = useMemo(() => {
+    const now = new Date();
+    const y = now.getFullYear();
+    const m = now.getMonth();
+    const start = m >= 3 ? y : y - 1;
+    return `FY ${start}–${String(start + 1).slice(-2)}`;
+  }, []);
 
   const handleCopyEmail = async () => {
     try {
@@ -199,13 +236,12 @@ export default function App() {
     setFormStatus("sending");
     setStatusMsg("");
 
-    if (e.target.botcheck.checked) return;
-
-    if (!WEB3FORMS_KEY) {
-      const body = `${formData.message}\n\n${formData.name} (${formData.email})`;
-      window.location.href = `mailto:${email}?subject=${encodeURIComponent("Website message")}&body=${encodeURIComponent(body)}`;
-      setFormStatus("success");
-      setStatusMsg("Your email app should open. Press send there to deliver the message.");
+    if (WEB3FORMS_KEY === "YOUR_WEB3FORMS_ACCESS_KEY") {
+      setTimeout(() => {
+        setFormStatus("success");
+        setStatusMsg("Message ready! Add your Web3Forms key in App.jsx to receive emails in your inbox.");
+        setFormData({ name: "", email: "", message: "" });
+      }, 700);
       return;
     }
 
@@ -228,7 +264,7 @@ export default function App() {
         setFormData({ name: "", email: "", message: "" });
       } else {
         setFormStatus("error");
-        setStatusMsg(`Message not sent. Please email ${email}.`);
+        setStatusMsg(data.message || "Something went wrong.");
       }
     } catch {
       setFormStatus("error");
@@ -237,7 +273,7 @@ export default function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-clip bg-[#090b10] text-slate-100 bg-luxury-grid selection:bg-[#e5c76b]/20 selection:text-white">
+    <div className="relative min-h-screen w-full overflow-x-hidden bg-[#090b10] text-slate-100 bg-luxury-grid selection:bg-[#e5c76b]/20 selection:text-white">
       {/* Warm Gold Ambient Glow */}
       <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 flex justify-center">
         <div className="h-[440px] w-[860px] rounded-full bg-[#e5c76b]/[0.06] blur-[150px]" />
@@ -270,37 +306,64 @@ export default function App() {
             </a>
           </div>
         </div>
-        <div className="flex justify-between px-4 pb-1 text-xs text-slate-400 md:hidden">
-          {[["about", "About"], ["services", "Services"], ["notes", "Notes"], ["reading", "Reading"], ["portals", "Directory"]].map(([id, label]) => (
-            <a key={id} href={`#${id}`} className="py-2 hover:text-[#e5c76b]">{label}</a>
-          ))}
-        </div>
       </nav>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* HERO: full-width name */}
-        <header className="flex min-h-[80vh] flex-col justify-center py-14">
-          <h1 className="font-serif-display hero-name-shimmer text-[clamp(4rem,19vw,13rem)] leading-[0.95] tracking-tight">
-            <span className="block">Aayush</span>
-            <span className="block text-right">Panchal</span>
-          </h1>
-          <div className="animate-fade-up delay-200 mt-10 grid gap-8 border-t border-[#e5c76b]/40 pt-8 md:grid-cols-[1fr_auto] md:items-center">
-            <p className="font-serif-display max-w-xl text-xl leading-relaxed text-slate-200 sm:text-2xl">
-              Pursuing Chartered Accountancy, with a curiosity for finance, business and the systems behind them.
+        {/* EXECUTIVE SPLIT HERO WITH DIGITAL DESK CARD */}
+        {/* CLEAN CENTERED LUXURY HERO */}
+        <header className="relative flex min-h-[78vh] flex-col items-center justify-center py-20 text-center">
+          {/* Subtle Watermark */}
+          <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
+            <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.03] sm:text-[24rem]">
+              AP
+            </span>
+          </div>
+
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-4 py-1.5 text-[10px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5c76b]"></span>
+              Welcome to the Digital Desk
+            </div>
+
+            <h1 className="font-serif-display hero-name-shimmer text-5xl font-normal tracking-tight text-white sm:text-7xl md:text-8xl">
+              Aayush Panchal
+            </h1>
+
+            <div className="hero-gold-line mt-5 mb-6"></div>
+
+            <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
             </p>
-            <div className="flex flex-col gap-3 sm:flex-row">
-              <a href="#services" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] transition hover:bg-[#f0d88b]">
-                Explore services
+
+            <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
+              Focused on{" "}
+              <span
+                key={focusIdx}
+                className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
+              >
+                {FOCUS_WORDS[focusIdx]}
+              </span>
+            </p>
+
+            <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href="#services"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
+              >
+                Explore Services ↓
               </a>
-              <a href="#contact" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/50">
-                Say hello
+              <a
+                href="#contact"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/40 hover:bg-white/[0.08]"
+              >
+                Say Hello
               </a>
             </div>
           </div>
         </header>
 
         {/* 01 — ABOUT ME */}
-        <section id="about" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="about" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mx-auto max-w-3xl text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               01 / About
@@ -315,7 +378,7 @@ export default function App() {
         </section>
 
         {/* 02 — CORE FOCUS AREAS */}
-        <section id="themes" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="themes" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               02 / What I Explore
@@ -340,7 +403,7 @@ export default function App() {
         </section>
 
         {/* 03 — PRACTICAL SERVICES */}
-        <section id="services" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="services" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               03 / Practical Support
@@ -379,12 +442,12 @@ export default function App() {
           </div>
 
           <p className="mt-6 text-center text-[11px] text-slate-500">
-            *I am pursuing Chartered Accountancy and am not a Chartered Accountant. Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
+            *Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
           </p>
         </section>
 
         {/* 04 — SELECTED NOTES & SHORT OBSERVATIONS */}
-        <section id="notes" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="notes" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               04 / Selected Notes
@@ -424,7 +487,7 @@ export default function App() {
         </section>
 
         {/* 05 — CURATED READING LIST */}
-        <section id="reading" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="reading" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               05 / Library
@@ -447,7 +510,7 @@ export default function App() {
                   </p>
                 </div>
                 <p className="mt-4 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-slate-400">
-                  {book.takeaway}
+                  “{book.takeaway}”
                 </p>
               </div>
             ))}
@@ -455,7 +518,7 @@ export default function App() {
         </section>
 
         {/* 06 — OFFICIAL PORTALS DIRECTORY */}
-        <section id="portals" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="portals" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="mb-12 text-center">
             <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
               06 / Bookmarks
@@ -490,7 +553,7 @@ export default function App() {
         </section>
 
         {/* 07 — CONTACT & SOCIALS (Icons + Clean Action Labels) */}
-        <section id="contact" className="scroll-mt-24 border-t border-white/[0.06] py-16 sm:py-24">
+        <section id="contact" className="border-t border-white/[0.06] py-16 sm:py-24">
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:gap-16">
             <div>
               <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
@@ -566,9 +629,6 @@ export default function App() {
                 <input
                   required
                   type="text"
-                  name="name"
-                  aria-label="Your name"
-                  autoComplete="name"
                   value={formData.name}
                   onChange={(e) => setFormData({ ...formData, name: e.target.value })}
                   placeholder="Your Name"
@@ -578,9 +638,6 @@ export default function App() {
                 <input
                   required
                   type="email"
-                  name="email"
-                  aria-label="Your email"
-                  autoComplete="email"
                   value={formData.email}
                   onChange={(e) => setFormData({ ...formData, email: e.target.value })}
                   placeholder="Your Email"
@@ -588,8 +645,6 @@ export default function App() {
                 />
 
                 <textarea
-                  name="message"
-                  aria-label="Your message"
                   required
                   rows="4"
                   value={formData.message}
@@ -597,8 +652,6 @@ export default function App() {
                   placeholder="Write your message..."
                   className="w-full resize-none rounded-xl border border-white/10 bg-[#090b10]/80 px-4 py-3 text-sm text-white outline-none transition focus:border-[#e5c76b]/60"
                 />
-
-                <input type="checkbox" name="botcheck" className="hidden" tabIndex={-1} autoComplete="off" />
 
                 <button
                   type="submit"
@@ -610,7 +663,6 @@ export default function App() {
 
                 {statusMsg && (
                   <p
-                    role="status"
                     className={`text-center text-xs ${
                       formStatus === "success" ? "text-[#e5c76b]" : "text-rose-400"
                     }`}
