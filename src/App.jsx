@@ -442,7 +442,7 @@ export default function App() {
           </div>
 
           <p className="mt-6 text-center text-[11px] text-slate-500">
-            *Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
+           *I am currently pursuing Chartered Accountancy and am not a qualified CA. Statutory audit, certification, and formal representation are undertaken only by practicing Chartered Accountants / Advocates.
           </p>
         </section>
 
@@ -481,37 +481,6 @@ export default function App() {
                 </p>
                 <p className="mt-1 text-sm font-medium text-white">{m.label}</p>
                 <p className="mt-0.5 text-xs text-slate-400">{m.note}</p>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* 05 — CURATED READING LIST */}
-        <section id="reading" className="border-t border-white/[0.06] py-16 sm:py-24">
-          <div className="mb-12 text-center">
-            <p className="text-[11px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              05 / Library
-            </p>
-            <h2 className="font-serif-display mt-2 text-3xl text-white sm:text-4xl">
-              Curated Reading List
-            </h2>
-          </div>
-
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
-            {READING_LIST.map((book) => (
-              <div
-                key={book.title}
-                className="flex flex-col justify-between rounded-2xl border border-white/[0.07] bg-white/[0.02] p-6 transition hover:border-[#e5c76b]/35"
-              >
-                <div>
-                  <h3 className="font-serif-display text-xl text-white">{book.title}</h3>
-                  <p className="mt-1 text-[11px] tracking-wider text-[#e5c76b] uppercase">
-                    {book.author}
-                  </p>
-                </div>
-                <p className="mt-4 border-t border-white/[0.06] pt-4 text-xs leading-relaxed text-slate-400">
-                  “{book.takeaway}”
-                </p>
               </div>
             ))}
           </div>
