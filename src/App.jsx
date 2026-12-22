@@ -1,12 +1,5 @@
 import { useState, useEffect } from "react";
 
-const FOCUS_WORDS = [
-  "Finance & Markets",
-  "Accounting & Tax",
-  "Business Models",
-  "Venture Building",
-];
-
 const CORE_THEMES = [
   {
     code: "01",
@@ -160,7 +153,6 @@ const SOCIAL_LINKS = [
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
 
 export default function App() {
-  const [focusIdx, setFocusIdx] = useState(0);
   const [time, setTime] = useState("");
   const [copied, setCopied] = useState(false);
 
@@ -169,13 +161,6 @@ export default function App() {
   const [statusMsg, setStatusMsg] = useState("");
 
   const email = "hello@aayushpanchal.com";
-
-  useEffect(() => {
-    const t = setInterval(() => {
-      setFocusIdx((prev) => (prev + 1) % FOCUS_WORDS.length);
-    }, 2600);
-    return () => clearInterval(t);
-  }, []);
 
   useEffect(() => {
     const updateClock = () => {
@@ -293,57 +278,52 @@ export default function App() {
       </nav>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* EXECUTIVE SPLIT HERO WITH DIGITAL DESK CARD */}
-        {/* CLEAN CENTERED LUXURY HERO */}
-        <header className="relative flex min-h-[78vh] flex-col items-center justify-center py-20 text-center">
-          {/* Subtle Watermark */}
-          <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
-            <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.03] sm:text-[24rem]">
-              AP
-            </span>
-          </div>
-
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-4 py-1.5 text-[10px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5c76b]"></span>
-              Welcome to the Digital Desk
-            </div>
-
-            <h1 className="font-serif-display hero-name-shimmer text-5xl font-normal tracking-tight text-white sm:text-7xl md:text-8xl">
-              Aayush Panchal
+        {/* HERO: name + T-account */}
+        <header className="grid min-h-[78vh] items-center gap-12 py-14 lg:grid-cols-[1.15fr_1fr]">
+          <div>
+            <h1 className="font-serif-display hero-name-shimmer text-6xl leading-[1.05] tracking-tight sm:text-8xl">
+              Aayush<br />Panchal
             </h1>
-
-            <div className="hero-gold-line mt-5 mb-6"></div>
-
-            <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
+            <div className="hero-gold-line mt-5"></div>
+            <div className="hero-gold-line mt-1"></div>
+            <p className="animate-fade-up delay-200 mt-7 max-w-md text-base leading-relaxed text-slate-300">
+              Pursuing Chartered Accountancy (Foundation) and B.Com. Learning how money is recorded, taxed and turned into businesses.
             </p>
-
-            <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
-              Focused on{" "}
-              <span
-                key={focusIdx}
-                className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
-              >
-                {FOCUS_WORDS[focusIdx]}
-              </span>
-            </p>
-
-            <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center justify-center gap-3.5">
-              <a
-                href="#services"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
-              >
-                Explore Services ↓
+            <div className="animate-fade-up delay-300 mt-9 flex flex-col gap-3 sm:flex-row">
+              <a href="#services" className="inline-flex min-h-[48px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] transition hover:bg-[#f0d88b]">
+                Explore services
               </a>
-              <a
-                href="#contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/40 hover:bg-white/[0.08]"
-              >
-                Say Hello
+              <a href="#contact" className="inline-flex min-h-[48px] items-center justify-center rounded-full border border-white/15 px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/50">
+                Say hello
               </a>
             </div>
           </div>
+
+          <figure className="animate-fade-up delay-300 rounded-2xl border border-[#e5c76b]/20 bg-[#0e121b] p-5 sm:p-7">
+            <figcaption className="font-serif-display border-b-2 border-[#e5c76b]/70 pb-3 text-center text-xl text-white">
+              Aayush’s T-account
+            </figcaption>
+            <div className="grid grid-cols-2 divide-x-2 divide-[#e5c76b]/70">
+              {[
+                ["Studying", ["CA Foundation", "B.Com", "Accounting", "Taxation"], "pr-4"],
+                ["Exploring", ["Finance", "Business models", "Venture building", "Digital systems"], "pl-4"],
+              ].map(([head, rows, pad]) => (
+                <div key={head} className={pad}>
+                  <h2 className="py-3 text-sm font-semibold text-[#e5c76b]">{head}</h2>
+                  <ul>
+                    {rows.map((r) => (
+                      <li key={r} className="flex min-h-[52px] items-center border-t border-white/[0.07] text-sm text-slate-300 transition hover:text-white">
+                        {r}
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <p className="border-t-4 border-double border-[#e5c76b]/70 pt-3 text-center text-xs text-slate-400">
+              Still open. More entries to come.
+            </p>
+          </figure>
         </header>
 
         {/* 01 — ABOUT ME */}
