@@ -7,6 +7,29 @@ const FOCUS_WORDS = [
   "Venture Building",
 ];
 
+const DESK_PILLARS = [
+  {
+    code: "01",
+    title: "Finance",
+    subtitle: "Capital & Structure",
+  },
+  {
+    code: "02",
+    title: "Accounting",
+    subtitle: "Statements & Clarity",
+  },
+  {
+    code: "03",
+    title: "Tax",
+    subtitle: "Compliance & Filings",
+  },
+  {
+    code: "04",
+    title: "Business",
+    subtitle: "Models & Operations",
+  },
+];
+
 const CORE_THEMES = [
   {
     code: "01",
@@ -162,8 +185,6 @@ const WEB3FORMS_KEY = "YOUR_WEB3FORMS_ACCESS_KEY";
 export default function App() {
   const [focusIdx, setFocusIdx] = useState(0);
   const [time, setTime] = useState("");
-  const [liveTime, setLiveTime] = useState("");
-  const [liveDate, setLiveDate] = useState("");
   const [copied, setCopied] = useState(false);
 
   const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -181,35 +202,17 @@ export default function App() {
 
   useEffect(() => {
     const updateClock = () => {
-      const now = new Date();
       setTime(
-        now.toLocaleTimeString("en-IN", {
+        new Date().toLocaleTimeString("en-IN", {
           timeZone: "Asia/Kolkata",
           hour: "2-digit",
           minute: "2-digit",
           hour12: true,
-        })
-      );
-      setLiveTime(
-        now.toLocaleTimeString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit",
-          hour12: true,
-        })
-      );
-      setLiveDate(
-        now.toLocaleDateString("en-IN", {
-          timeZone: "Asia/Kolkata",
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
         })
       );
     };
     updateClock();
-    const id = setInterval(updateClock, 1000);
+    const id = setInterval(updateClock, 10000);
     return () => clearInterval(id);
   }, []);
 
@@ -275,8 +278,8 @@ export default function App() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-[#090b10] text-slate-100 bg-luxury-grid selection:bg-[#e5c76b]/20 selection:text-white">
       {/* Warm Gold Ambient Glow */}
-      <div className="pointer-events-none fixed inset-x-0 top-[-120px] -z-10 flex justify-center">
-        <div className="h-[440px] w-[860px] rounded-full bg-[#e5c76b]/[0.06] blur-[150px]" />
+      <div className="pointer-events-none fixed inset-x-0 top-[-140px] -z-10 flex justify-center">
+        <div className="hero-ambient-glow h-[420px] w-[780px] rounded-full bg-[#e5c76b]/[0.065] blur-[150px]" />
       </div>
 
       {/* Minimal Navbar */}
@@ -309,57 +312,116 @@ export default function App() {
       </nav>
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
-        {/* EXECUTIVE SPLIT HERO WITH DIGITAL DESK CARD */}
-        {/* CLEAN CENTERED LUXURY HERO */}
-        <header className="relative flex min-h-[78vh] flex-col items-center justify-center py-20 text-center">
-          {/* Subtle Watermark */}
-          <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
-            <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.03] sm:text-[24rem]">
+        {/* ENHANCED EDITORIAL HERO SECTION */}
+        <header className="relative flex min-h-[calc(100svh-68px)] flex-col justify-center py-12 sm:py-16 lg:py-20">
+          {/* Decorative Slow-Floating AP Monogram */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden"
+          >
+            <span className="hero-monogram-float font-serif-display text-[11rem] font-bold tracking-tighter text-[#e5c76b]/[0.032] sm:text-[18rem] lg:text-[24rem]">
               AP
             </span>
           </div>
 
-          <div className="relative z-10 flex flex-col items-center">
-            <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-4 py-1.5 text-[10px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5c76b]"></span>
-              Welcome to the Digital Desk
+          <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* LEFT COLUMN: Main Identity ("Aayush Panchal") & CTAs */}
+            <div className="flex flex-col items-start text-left lg:col-span-7">
+              <div className="animate-fade-up mb-5 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-3.5 py-1.5 text-[10px] font-medium tracking-[0.22em] text-[#e5c76b] uppercase sm:mb-6 sm:px-4">
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5c76b]" />
+                Welcome to the Digital Desk
+              </div>
+
+              <h1 className="animate-fade-up delay-100 font-serif-display hero-name-shimmer text-[2.6rem] leading-[1.08] font-normal tracking-tight sm:text-6xl lg:text-7xl">
+                Aayush Panchal
+              </h1>
+
+              <div className="hero-gold-line mt-4 mb-5" />
+
+              <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+                Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
+              </p>
+
+              <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
+                Focused on{" "}
+                <span
+                  key={focusIdx}
+                  className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
+                >
+                  {FOCUS_WORDS[focusIdx]}
+                </span>
+              </p>
+
+              <div className="animate-fade-up delay-300 mt-8 flex w-full flex-wrap items-center gap-3 sm:mt-9 sm:w-auto sm:gap-3.5">
+                <a
+                  href="#services"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full bg-[#e5c76b] px-6 text-sm font-medium text-[#090b10] shadow-[0_0_28px_rgba(229,199,107,0.16)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#f0d88b] hover:shadow-[0_6px_32px_rgba(229,199,107,0.28)] sm:flex-none sm:px-7"
+                >
+                  Explore Services ↓
+                </a>
+                <a
+                  href="#contact"
+                  className="inline-flex min-h-[48px] flex-1 items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-6 text-sm font-medium text-white transition duration-300 hover:-translate-y-0.5 hover:border-[#e5c76b]/45 hover:bg-white/[0.08] sm:flex-none sm:px-7"
+                >
+                  Say Hello
+                </a>
+              </div>
             </div>
 
-            <h1 className="font-serif-display hero-name-shimmer text-5xl font-normal tracking-tight text-white sm:text-7xl md:text-8xl">
-              Aayush Panchal
-            </h1>
+            {/* RIGHT COLUMN: Editorial Digital Desk Visual (2x2 on Desktop & Mobile) */}
+            <div className="animate-fade-up delay-300 lg:col-span-5">
+              <div className="relative rounded-3xl border border-[#e5c76b]/20 bg-white/[0.02] p-4 shadow-[0_20px_60px_rgba(0,0,0,0.45)] backdrop-blur-md sm:p-6">
+                {/* Subtle top-left & bottom-right golden corner hairlines */}
+                <span className="pointer-events-none absolute top-0 left-5 h-[1px] w-12 bg-gradient-to-r from-[#e5c76b]/70 to-transparent" />
+                <span className="pointer-events-none absolute right-5 bottom-0 h-[1px] w-12 bg-gradient-to-l from-[#e5c76b]/70 to-transparent" />
 
-            <div className="hero-gold-line mt-5 mb-6"></div>
+                <div className="mb-4 flex items-center justify-between border-b border-white/[0.07] pb-3">
+                  <span className="text-[10px] font-medium tracking-[0.22em] text-[#e5c76b] uppercase">
+                    Digital Desk
+                  </span>
+                  <span className="text-[10px] tracking-[0.18em] text-slate-400 uppercase">
+                    {fyLabel}
+                  </span>
+                </div>
 
-            <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
-            </p>
+                <div className="grid grid-cols-2 gap-2.5 sm:gap-3">
+                  {DESK_PILLARS.map((pillar) => (
+                    <div
+                      key={pillar.code}
+                      className="group rounded-2xl border border-white/[0.07] bg-[#090b10]/55 p-3.5 transition duration-300 hover:border-[#e5c76b]/40 hover:bg-[#e5c76b]/[0.04] sm:p-4"
+                    >
+                      <span className="font-mono text-[10px] text-[#e5c76b]/80">
+                        {pillar.code}
+                      </span>
+                      <h2 className="font-serif-display mt-2 text-lg leading-tight text-white transition group-hover:text-[#f6e7b4] sm:text-xl">
+                        {pillar.title}
+                      </h2>
+                      <p className="mt-1 text-[11px] leading-snug text-slate-400">
+                        {pillar.subtitle}
+                      </p>
+                    </div>
+                  ))}
+                </div>
 
-            <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
-              Focused on{" "}
-              <span
-                key={focusIdx}
-                className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
-              >
-                {FOCUS_WORDS[focusIdx]}
-              </span>
-            </p>
-
-            <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center justify-center gap-3.5">
-              <a
-                href="#services"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
-              >
-                Explore Services ↓
-              </a>
-              <a
-                href="#contact"
-                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/40 hover:bg-white/[0.08]"
-              >
-                Say Hello
-              </a>
+                <div className="mt-4 flex items-center justify-between border-t border-white/[0.06] pt-3 text-[10px] tracking-[0.16em] text-slate-500 uppercase">
+                  <span>Minimal Editorial</span>
+                  <span className="text-[#e5c76b]/80">Clarity • Discipline</span>
+                </div>
+              </div>
             </div>
           </div>
+
+          {/* Minimal Animated Scroll-Down Indicator */}
+          <a
+            href="#about"
+            aria-label="Scroll to About section"
+            className="mt-12 flex flex-col items-center gap-2 self-center text-[10px] font-medium tracking-[0.24em] text-slate-500 uppercase transition hover:text-[#e5c76b] lg:mt-16"
+          >
+            <span>Scroll</span>
+            <span className="relative h-8 w-[1px] overflow-hidden bg-white/10">
+              <span className="hero-scroll-line absolute inset-0 bg-[#e5c76b]" />
+            </span>
+          </a>
         </header>
 
         {/* 01 — ABOUT ME */}
