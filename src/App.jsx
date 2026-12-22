@@ -7,13 +7,6 @@ const FOCUS_WORDS = [
   "Venture Building",
 ];
 
-const NAME_SUFFIX_WORDS = [
-  "Finance",
-  "Accounting",
-  "Taxation",
-  "Business",
-];
-
 const CORE_THEMES = [
   {
     code: "01",
@@ -332,21 +325,24 @@ export default function App() {
               Welcome to the Digital Desk
             </div>
 
-            <h1 className="animate-fade-up delay-100 font-serif-display text-[2.45rem] leading-[1.12] font-normal tracking-tight text-white sm:text-6xl lg:text-7xl">
-  <span className="hero-name-shimmer">Aayush Panchal</span>
-  <span className="mx-2 font-light text-[#e5c76b]/60 sm:mx-3">/</span>
-  <span
-    key={focusIdx}
-    className="animate-fade-up inline-block min-w-[4.5ch] text-[#e5c76b]"
-  >
-    {NAME_SUFFIX_WORDS[focusIdx % NAME_SUFFIX_WORDS.length]}
-  </span>
-</h1>
+            <h1 className="font-serif-display hero-name-shimmer text-5xl font-normal tracking-tight text-white sm:text-7xl md:text-8xl">
+              Aayush Panchal
+            </h1>
 
             <div className="hero-gold-line mt-5 mb-6"></div>
 
             <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
               Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
+            </p>
+
+            <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
+              Focused on{" "}
+              <span
+                key={focusIdx}
+                className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
+              >
+                {FOCUS_WORDS[focusIdx]}
+              </span>
             </p>
 
             <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center justify-center gap-3.5">
