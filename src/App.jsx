@@ -310,96 +310,54 @@ export default function App() {
 
       <main id="top" className="mx-auto max-w-6xl px-4 sm:px-8">
         {/* EXECUTIVE SPLIT HERO WITH DIGITAL DESK CARD */}
-        <header className="relative flex min-h-[78vh] items-center py-16 sm:py-20">
+        {/* CLEAN CENTERED LUXURY HERO */}
+        <header className="relative flex min-h-[78vh] flex-col items-center justify-center py-20 text-center">
+          {/* Subtle Watermark */}
           <div className="pointer-events-none absolute inset-0 flex select-none items-center justify-center overflow-hidden">
-            <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.025] sm:text-[24rem]">
+            <span className="font-serif-display text-[12rem] font-bold tracking-tighter text-[#e5c76b]/[0.03] sm:text-[24rem]">
               AP
             </span>
           </div>
 
-          <div className="relative z-10 grid w-full grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
-            {/* LEFT SIDE: Name, Value & CTA */}
-            <div className="lg:col-span-7">
-              <div className="animate-fade-up mb-6 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-4 py-1.5 text-[10px] font-medium tracking-[0.22em] text-[#e5c76b] uppercase">
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400"></span>
-                Open for Enquiries
-              </div>
-
-              <h1 className="hero-name-shimmer text-5xl font-bold tracking-tight leading-tight sm:text-6xl md:text-7xl">
-                Aayush Panchal
-              </h1>
-              <div className="hero-gold-line mt-4 mb-5"></div>
-
-              <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
-                Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
-              </p>
-
-              <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
-                Focused on{" "}
-                <span
-                  key={focusIdx}
-                  className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
-                >
-                  {FOCUS_WORDS[focusIdx]}
-                </span>
-              </p>
-
-              <div className="animate-fade-up delay-300 mt-9 flex flex-wrap items-center gap-3.5">
-                <a
-                  href="#services"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
-                >
-                  Explore Services ↓
-                </a>
-                <a
-                  href="#contact"
-                  className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/40 hover:bg-white/[0.08]"
-                >
-                  Say Hello
-                </a>
-              </div>
+          <div className="relative z-10 flex flex-col items-center">
+            <div className="animate-fade-up mb-7 inline-flex items-center gap-2 rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/[0.06] px-4 py-1.5 text-[10px] font-medium tracking-[0.24em] text-[#e5c76b] uppercase">
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-[#e5c76b]"></span>
+              Welcome to the Digital Desk
             </div>
 
-            {/* RIGHT SIDE: Executive Digital Desk Card */}
-            <div className="lg:col-span-5">
-              <div className="rounded-3xl border border-[#e5c76b]/20 bg-white/[0.025] p-6 backdrop-blur-md shadow-2xl">
-                <div className="mb-5 flex items-center justify-between border-b border-white/[0.07] pb-4">
-                  <span className="text-[11px] font-medium tracking-[0.2em] text-slate-400 uppercase">
-                    Digital Desk
-                  </span>
-                  <span className="rounded-full border border-[#e5c76b]/25 bg-[#e5c76b]/10 px-2.5 py-0.5 text-[10px] font-medium text-[#e5c76b]">
-                    {fyLabel}
-                  </span>
-                </div>
+            <h1 className="font-serif-display hero-name-shimmer text-5xl font-normal tracking-tight text-white sm:text-7xl md:text-8xl">
+              Aayush Panchal
+            </h1>
 
-                <div className="space-y-4">
-                  <div>
-                    <p className="text-[11px] text-slate-500 uppercase tracking-wider">IST Live Time</p>
-                    <p className="mt-1 font-mono text-2xl font-semibold text-white sm:text-3xl">
-                      {liveTime || "--:--:--"}
-                    </p>
-                    <p className="mt-0.5 text-xs text-slate-400">{liveDate || "India"}</p>
-                  </div>
+            <div className="hero-gold-line mt-5 mb-6"></div>
 
-                  <div className="grid grid-cols-2 gap-3 pt-1">
-                    <div className="rounded-xl border border-white/[0.07] bg-[#090b10]/60 p-3.5">
-                      <p className="text-[10px] tracking-wider text-slate-500 uppercase">Location</p>
-                      <p className="mt-1 text-sm font-medium text-slate-100">Indore, MP</p>
-                    </div>
-                    <div className="rounded-xl border border-white/[0.07] bg-[#090b10]/60 p-3.5">
-                      <p className="text-[10px] tracking-wider text-slate-500 uppercase">Focus</p>
-                      <p className="mt-1 text-sm font-medium text-slate-100">Finance & Tax</p>
-                    </div>
-                  </div>
+            <p className="animate-fade-up delay-200 max-w-xl text-sm leading-relaxed text-slate-300 sm:text-base">
+              Pursuing Chartered Accountancy with a deep curiosity for finance, modern business models, and practical compliance systems.
+            </p>
 
-                  <button
-                    onClick={handleCopyEmail}
-                    className="mt-2 w-full cursor-pointer rounded-xl border border-[#e5c76b]/30 bg-[#e5c76b]/[0.07] py-2.5 text-xs font-medium text-[#e5c76b] transition hover:bg-[#e5c76b]/15"
-                  >
-                    {copied ? "✓ Email Copied!" : `Copy ${email}`}
-                  </button>
-                </div>
-              </div>
+            <p className="animate-fade-up delay-200 mt-4 text-xs tracking-wide text-slate-400 sm:text-sm">
+              Focused on{" "}
+              <span
+                key={focusIdx}
+                className="animate-fade-up inline-block border-b border-[#e5c76b]/60 pb-0.5 font-medium text-white"
+              >
+                {FOCUS_WORDS[focusIdx]}
+              </span>
+            </p>
+
+            <div className="animate-fade-up delay-300 mt-10 flex flex-wrap items-center justify-center gap-3.5">
+              <a
+                href="#services"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full bg-[#e5c76b] px-7 text-sm font-medium text-[#090b10] shadow-[0_0_30px_rgba(229,199,107,0.18)] transition hover:bg-[#f0d88b]"
+              >
+                Explore Services ↓
+              </a>
+              <a
+                href="#contact"
+                className="inline-flex min-h-[46px] items-center justify-center rounded-full border border-white/15 bg-white/[0.04] px-7 text-sm font-medium text-white transition hover:border-[#e5c76b]/40 hover:bg-white/[0.08]"
+              >
+                Say Hello
+              </a>
             </div>
           </div>
         </header>
